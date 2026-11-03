@@ -4,15 +4,15 @@ defmodule Cloak.VaultTest do
   alias Cloak.TestVault
 
   defmodule RuntimeVault do
-    use Cloak.Vault, otp_app: :cloak
+    use Cloak.Vault, otp_app: :cloaked
   end
 
   defmodule SupervisedVault do
-    use Cloak.Vault, otp_app: :cloak
+    use Cloak.Vault, otp_app: :cloaked
   end
 
   defmodule IgnoreVault do
-    use Cloak.Vault, otp_app: :cloak
+    use Cloak.Vault, otp_app: :cloaked
 
     # Simulate returning a different value than {:ok, pid}
     # from the init/1 function.

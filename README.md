@@ -1,14 +1,22 @@
-Cloak (koode fork: cloaked)
-===========================
+Cloak (fork: cloaked)
+=====================
 
-This is the koode fork of [cloak](https://github.com/danielberkompas/cloak),
+[![Hex Version](https://img.shields.io/hexpm/v/cloaked.svg)](https://hex.pm/packages/cloaked)
+[![Hex Docs](https://img.shields.io/badge/hex-docs-lightgreen.svg)](https://hexdocs.pm/cloaked/)
+[![CI](https://github.com/koode/cloaked/actions/workflows/ci.yml/badge.svg)](https://github.com/koode/cloaked/actions/workflows/ci.yml)
+[![License](https://img.shields.io/hexpm/l/cloaked.svg)](https://github.com/koode/cloaked/blob/main/LICENSE.md)
+
+A fork of Daniel Berkompas's [cloak](https://github.com/danielberkompas/cloak),
 published as the package and OTP application `cloaked`. The modules keep the
 `Cloak.*` names, so code written for cloak works unchanged; only the
 dependency changes:
 
 ```elixir
-{:cloaked, git: "https://git.koode.nl/koode/cloaked.git", tag: "v1.1.5"}
+{:cloaked, "~> 1.1"}
 ```
+
+For Ecto fields, use [cloaked_ecto](https://github.com/koode/cloaked_ecto), the
+matching fork of cloak_ecto.
 
 The fork has no AES-CTR cipher. `Cloak.Ciphers.AES.CTR` and
 `Cloak.Ciphers.Deprecated.AES.CTR` stored ciphertext without a MAC, so
@@ -17,15 +25,6 @@ decrypt to a chosen plaintext (EEF-CVE-2026-95105). That cannot be fixed
 without changing the ciphertext format, so both ciphers are gone. Re-encrypt
 existing CTR data with `Cloak.Ciphers.AES.GCM` (for example with
 `mix cloak.migrate.ecto` from cloak_ecto) before moving to this fork.
-
-[![Hex Version](http://img.shields.io/hexpm/v/cloak.svg)](https://hex.pm/packages/cloak)
-[![Hex Docs](https://img.shields.io/badge/hex-docs-lightgreen.svg)](https://hexdocs.pm/cloak/)
-[![Total Download](https://img.shields.io/hexpm/dt/cloak.svg)](https://hex.pm/packages/cloak)
-[![License](https://img.shields.io/hexpm/l/cloak.svg)](https://github.com/danielberkompas/cloak/blob/master/LICENSE.md)
-[![Last Updated](https://img.shields.io/github/last-commit/danielberkompas/cloak.svg)](https://github.com/danielberkompas/cloak/commits/master)
-[![Build Status](https://danielberkompas.semaphoreci.com/badges/cloak/branches/master.svg?style=shields)](https://danielberkompas.semaphoreci.com/projects/cloak)
-[![Inline docs](http://inch-ci.org/github/danielberkompas/cloak.svg?branch=master)](http://inch-ci.org/github/danielberkompas/cloak)
-[![Coverage Status](https://coveralls.io/repos/github/danielberkompas/cloak/badge.svg?branch=migrate)](https://coveralls.io/github/danielberkompas/cloak?branch=migrate)
 
 
 Cloak is an Elixir encryption library that implements several best practices

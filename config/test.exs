@@ -1,6 +1,6 @@
 import Config
 
-config :cloak, Cloak.TestVault,
+config :cloaked, Cloak.TestVault,
   json_library: Jason,
   ciphers: [
     default:

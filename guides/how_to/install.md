@@ -4,9 +4,9 @@ This guide will walk you through installing Cloak in your project.
 
 ### Add the Dependency
 
-First, add `:cloak` to your dependencies in `mix.exs`:
+First, add `:cloaked` to your dependencies in `mix.exs`:
 
-    {:cloak, "1.1.1"}
+    {:cloaked, "~> 1.1"}
 
 Run `mix deps.get` to fetch the dependency.
 

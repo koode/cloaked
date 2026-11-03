@@ -1,12 +1,12 @@
 defmodule Cloak.Mixfile do
   use Mix.Project
 
-  @source_url "https://github.com/danielberkompas/cloak"
-  @version "1.1.4"
+  @source_url "https://github.com/koode/cloaked"
+  @version "1.1.5"
 
   def project do
     [
-      app: :cloak,
+      app: :cloaked,
       version: @version,
       elixir: "~> 1.0",
       build_embedded: Mix.env() == :prod,
@@ -82,13 +82,16 @@ defmodule Cloak.Mixfile do
 
   defp package do
     [
-      description: "Elixir encryption library",
+      name: "cloaked",
+      description:
+        "Elixir encryption library (fork of cloak without the unauthenticated AES-CTR ciphers)",
       files: ["lib", "mix.exs", "README.md", "CHANGELOG.md", "LICENSE.md"],
-      maintainers: ["Daniel Berkompas"],
+      maintainers: ["Jeroen Visser"],
       licenses: ["MIT"],
       links: %{
-        "Changelog" => "https://hexdocs.pm/clock/changelog.html",
-        "GitHub" => @source_url
+        "Changelog" => "#{@source_url}/blob/main/CHANGELOG.md",
+        "GitHub" => @source_url,
+        "Upstream" => "https://github.com/danielberkompas/cloak"
       }
     ]
   end

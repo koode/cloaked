@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.1.5 (cloaked, 2026-11-03)
+
+First release of the koode fork, published as the package and OTP
+application `cloaked`. Module names stay `Cloak.*`.
+
+**Removed:**
+
+- `Cloak.Ciphers.AES.CTR` and `Cloak.Ciphers.Deprecated.AES.CTR`. Their
+  ciphertext has no MAC, so anyone who can write to a stored value can
+  bit-flip it into a chosen plaintext that decrypts without an error
+  (EEF-CVE-2026-95105). Authenticating it would change the format, so the
+  ciphers are removed. Re-encrypt CTR data with `Cloak.Ciphers.AES.GCM`
+  before upgrading.
+
 ## [v1.1.4](https://github.com/danielberkompas/cloak/tree/v1.1.4) (2024-04-06)
 
 [Full Changelog](https://github.com/danielberkompas/cloak/compare/v1.1.3...v1.1.4)
