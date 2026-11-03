@@ -1,5 +1,22 @@
-Cloak
-======
+Cloak (koode fork: cloaked)
+===========================
+
+This is the koode fork of [cloak](https://github.com/danielberkompas/cloak),
+published as the package and OTP application `cloaked`. The modules keep the
+`Cloak.*` names, so code written for cloak works unchanged; only the
+dependency changes:
+
+```elixir
+{:cloaked, git: "https://git.koode.nl/koode/cloaked.git", tag: "v1.1.5"}
+```
+
+The fork has no AES-CTR cipher. `Cloak.Ciphers.AES.CTR` and
+`Cloak.Ciphers.Deprecated.AES.CTR` stored ciphertext without a MAC, so
+anyone who could write to the stored value could flip bits in it and make it
+decrypt to a chosen plaintext (EEF-CVE-2026-95105). That cannot be fixed
+without changing the ciphertext format, so both ciphers are gone. Re-encrypt
+existing CTR data with `Cloak.Ciphers.AES.GCM` (for example with
+`mix cloak.migrate.ecto` from cloak_ecto) before moving to this fork.
 
 [![Hex Version](http://img.shields.io/hexpm/v/cloak.svg)](https://hex.pm/packages/cloak)
 [![Hex Docs](https://img.shields.io/badge/hex-docs-lightgreen.svg)](https://hexdocs.pm/cloak/)
@@ -59,8 +76,7 @@ config :my_app, MyApp.Vault,
     # for more details: https://github.com/danielberkompas/cloak/issues/93
     #
     # In Cloak 2.0, this will be the default iv length for AES.GCM.
-    aes_gcm: {Cloak.Ciphers.AES.GCM, tag: "AES.GCM.V1", key: <<...>>, iv_length: 12},
-    aes_ctr: {Cloak.Ciphers.AES.CTR, tag: "AES.CTR.V1", key: <<...>>}
+    aes_gcm: {Cloak.Ciphers.AES.GCM, tag: "AES.GCM.V1", key: <<...>>, iv_length: 12}
   ]
 ```
 
