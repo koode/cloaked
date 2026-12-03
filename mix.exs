@@ -2,7 +2,7 @@ defmodule Cloak.Mixfile do
   use Mix.Project
 
   @source_url "https://github.com/koode/cloaked"
-  @version "1.1.5"
+  @version "1.1.6"
 
   def project do
     [

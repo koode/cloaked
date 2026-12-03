@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.6 (cloaked, 2026-12-03)
+
+**Fixed:**
+
+- Decrypting no longer turns the whole ciphertext into a list to read the tag
+  length. That took approx. 50 times the ciphertext size in memory per
+  decryption (approx. 160 MB for a 3 MB value), enough to take a small
+  server over its memory limit. The tag decoder now reads only the length
+  bytes.
+
 ## v1.1.5 (cloaked, 2026-11-03)
 
 First release of the koode fork, published as the package and OTP
