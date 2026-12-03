@@ -31,14 +31,14 @@ defmodule Cloak.Tags.Decoder do
   defp tag_length(message) do
     <<_type::size(8), len::size(8), rest::binary>> = message
 
-    tag_length(len, :binary.bin_to_list(rest))
+    tag_length(len, rest)
   end
 
-  defp tag_length(num, list) when num >= @half_byte do
-    @offset + num - @half_byte + value_bytes(list, num - @half_byte)
+  defp tag_length(num, rest) when num >= @half_byte do
+    @offset + num - @half_byte + value_bytes(rest, num - @half_byte)
   end
 
-  defp tag_length(num, _list), do: @offset + num
+  defp tag_length(num, _rest), do: @offset + num
 
   defp tag(<<_type::size(8), len::size(8), rest::binary>>) when len >= @half_byte do
     size = len - @half_byte
@@ -51,9 +51,12 @@ defmodule Cloak.Tags.Decoder do
     tag
   end
 
-  defp value_bytes(list, num_bytes) do
-    list
-    |> Enum.take(num_bytes)
+  # Reads only the length bytes: the rest of the message can be megabytes of ciphertext,
+  # and a list of it would take 16 bytes of memory per byte.
+  defp value_bytes(rest, num_bytes) do
+    rest
+    |> binary_part(0, min(num_bytes, byte_size(rest)))
+    |> :binary.bin_to_list()
     |> Enum.reduce(0, fn value, acc -> acc * @byte_length + value end)
   end
 end
